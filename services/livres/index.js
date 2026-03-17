@@ -1,19 +1,19 @@
-// On importe les outils qu'on a installés
-const express = require('express')  // pour créer l'API
-const mysql = require('mysql2')     // pour parler à MySQL
-const cors = require('cors')        // pour éviter les erreurs frontend
+require('dotenv').config()  // charge les variables du fichier .env
 
-// On crée l'application
+const express = require('express')
+const mysql = require('mysql2')
+const cors = require('cors')
+
 const app = express()
-app.use(cors())           // active cors
-app.use(express.json())   // permet de lire les données JSON envoyées
+app.use(cors())
+app.use(express.json())
 
-// On se connecte à MySQL
+// Connexion à MySQL avec les variables .env
 const db = mysql.createConnection({
-  host: 'localhost',      // adresse du serveur MySQL
-  user: 'root',           // nom d'utilisateur MySQL
-  password: 'Kakashihatake1502170@',           // ton mot de passe MySQL
-  database: 'bibliotheque' // nom de la base de données
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
 })
 
 // On vérifie la connexion
